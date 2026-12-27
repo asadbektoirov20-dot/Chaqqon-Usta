@@ -1,0 +1,558 @@
+:root {
+    --blue: #1554e0;
+    --ink: #0a0d14;
+    --mute: #5a6275;
+    --line: #e3e7ef;
+    --soft: #f5f7fb
+}
+
+* {
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font: 16px/1.6 Manrope, system-ui, sans-serif
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.12;
+    letter-spacing: -.025em;
+    margin: 0 0 16px
+}
+
+h2 {
+    font-size: 1.6rem;
+    letter-spacing: -.015em;
+    margin: 0 0 20px
+}
+
+h3 {
+    margin: 14px 0 0;
+    font-size: 1.1rem
+}
+
+a {
+    color: var(--blue)
+}
+
+img {
+    max-width: 100%
+}
+
+header,
+main,
+.hero,
+footer {
+    padding: 20px max(20px, calc((100% - 1120px)/2))
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #fffffff0;
+    border-bottom: 1px solid var(--line);
+    padding-block: 14px
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px
+}
+
+nav a {
+    color: var(--mute);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: .95rem
+}
+
+nav a:hover {
+    color: var(--ink)
+}
+
+.logo {
+    color: var(--ink);
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-decoration: none
+}
+
+.logo b,
+.blue {
+    color: var(--blue)
+}
+
+main section {
+    padding: 48px 0;
+    border-bottom: 1px solid var(--line)
+}
+
+main section:last-child {
+    border: 0
+}
+
+.extra:not(:has(.card)) {
+    display: none
+}
+
+.hero {
+    background: radial-gradient(ellipse at 50% 110%, #12399c, var(--ink) 65%);
+    color: #fff;
+    text-align: center;
+    overflow: hidden;
+    padding-block: 72px 40px
+}
+
+.hero form {
+    display: flex;
+    gap: 8px;
+    max-width: 640px;
+    margin: 28px auto;
+    background: #fff;
+    padding: 8px;
+    border-radius: 14px
+}
+
+.hero input {
+    flex: 1;
+    min-width: 0;
+    border: 0
+}
+
+.hero>p {
+    color: #b9c6e8;
+    margin: 0
+}
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+    padding: 11px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    max-width: 100%
+}
+
+button {
+    cursor: pointer;
+    font-weight: 600
+}
+
+button:disabled {
+    opacity: .5
+}
+
+:focus-visible {
+    outline: 3px solid #7aa2ff;
+    outline-offset: 2px
+}
+
+.btn {
+    display: inline-block;
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 11px 20px
+}
+
+.btn:hover {
+    filter: brightness(1.1)
+}
+
+.btn.dark {
+    background: var(--ink);
+    border-color: var(--ink)
+}
+
+.row,
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 14px 0
+}
+
+.stage {
+    --r: 330px;
+    perspective: 1100px;
+    height: 190px;
+    display: grid;
+    place-items: center;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none
+}
+
+.ring {
+    position: relative;
+    width: 170px;
+    height: 80px;
+    transform-style: preserve-3d
+}
+
+.ring button {
+    position: absolute;
+    inset: 0;
+    background: #ffffff14;
+    border: 1px solid #ffffff40;
+    color: #fff;
+    line-height: 1.3
+}
+
+.ring button:hover,
+.ring button.on {
+    background: var(--blue);
+    border-color: #7aa2ff
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 24px;
+    margin-bottom: 24px
+}
+
+.card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: transform .15s, box-shadow .2s, border-color .2s
+}
+
+.card:hover {
+    border-color: #b9ccfa;
+    box-shadow: 0 24px 40px -28px #1554e080
+}
+
+.card p {
+    margin: 0;
+    color: var(--mute)
+}
+
+.card p.blue {
+    color: var(--blue);
+    font-weight: 700
+}
+
+.card .btn {
+    margin-top: auto;
+    text-align: center
+}
+
+.card .clip {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 8px 0 14px
+}
+
+.avatar {
+    flex: none;
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    object-fit: cover;
+    display: grid;
+    place-items: center;
+    background: var(--ink);
+    color: #fff;
+    font-size: 1.8rem
+}
+
+.work {
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    width: 100%;
+    border-radius: 14px
+}
+
+.thumb {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px
+}
+
+ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    padding: 0;
+    list-style-position: inside
+}
+
+ol li {
+    background: var(--soft);
+    border-radius: 14px;
+    padding: 24px;
+    font-weight: 600
+}
+
+footer {
+    background: var(--ink);
+    color: #8e97ab;
+    padding-block: 36px
+}
+
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 520px
+}
+
+.stack label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 600;
+    font-size: .9rem
+}
+
+.narrow {
+    max-width: 440px;
+    margin: 8vh auto;
+    padding: 32px
+}
+
+.admin {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 100vh;
+    background: var(--soft)
+}
+
+.admin main {
+    padding: 32px
+}
+
+.admin .card h2 {
+    font-size: 2.6rem;
+    margin: 0
+}
+
+aside {
+    background: var(--ink);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: sticky;
+    top: 0;
+    height: 100vh
+}
+
+aside .logo {
+    color: #fff;
+    margin: 0 0 20px 14px
+}
+
+aside button {
+    background: none;
+    color: #b9c0d0;
+    border: 0;
+    text-align: left
+}
+
+aside button.on {
+    background: var(--blue);
+    color: #fff
+}
+
+.item {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 16px
+}
+
+.item span {
+    flex: 1
+}
+
+.find {
+    width: 100%;
+    max-width: 420px;
+    display: block;
+    margin: 20px 0
+}
+
+.bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0
+}
+
+.bar span {
+    width: 200px;
+    color: var(--mute)
+}
+
+.bar i {
+    height: 10px;
+    background: var(--blue);
+    border-radius: 6px
+}
+
+@media(max-width:700px) {
+    nav {
+        gap: 16px
+    }
+
+    .stage {
+        --r: 230px
+    }
+
+    .ring {
+        width: 120px
+    }
+
+    .ring button {
+        font-size: .8rem;
+        padding: 4px
+    }
+
+    .admin {
+        display: block
+    }
+
+    aside {
+        flex-direction: row;
+        flex-wrap: wrap;
+        position: static;
+        height: auto
+    }
+
+    .admin main {
+        padding: 20px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important
+    }
+}
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px
+}
+
+.tiles>div {
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--blue);
+    border-radius: 14px;
+    padding: 20px;
+    background: #fff;
+    transition: transform .2s
+}
+
+.tiles>div:hover {
+    transform: translateY(-4px)
+}
+
+.tiles h3 {
+    margin: 0 0 6px
+}
+
+.tiles p {
+    margin: 0;
+    color: var(--mute)
+}
+
+details {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 10px
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 700
+}
+
+main section.cta {
+    background: var(--ink);
+    color: #fff;
+    border-radius: 20px;
+    padding: 40px;
+    margin: 48px 0;
+    text-align: center
+}
+
+.card p.rate,
+.rate {
+    color: #b7791f;
+    font-weight: 800
+}
+
+.top .grid {
+    counter-reset: place
+}
+
+.top .card {
+    position: relative;
+    counter-increment: place;
+    border: 2px solid var(--blue)
+}
+
+.top .card::before {
+    content: counter(place) "-o‘rin";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 8px;
+    padding: 2px 10px;
+    font-weight: 700;
+    font-size: .85rem
+}
+
+[hidden] {
+    display: none !important
+}
+
+.admin main section {
+    border: 0;
+    padding: 0
+}
+
+.card:hover {
+    transform: perspective(800px) rotateX(4deg) translateY(-6px)
+}

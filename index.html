@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="uz">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Chaqqon Usta — ustalarni toping</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- BOSH SAHIFA -->
+    <div class="page" id="page-home" hidden>
+        <header><a class="logo" href="#/">Chaqqon <b>Usta</b></a>
+            <nav><a href="#/" onclick="event.preventDefault();go('ustalar')">Ustalar</a><a href="#/"
+                    onclick="event.preventDefault();go('qanday')">Qanday topiladi</a><a href="#/"
+                    onclick="event.preventDefault();go('biz')">Biz haqimizda</a><a href="#/"
+                    onclick="event.preventDefault();go('aloqa')">Aloqa</a></nav><a class="btn dark" href="#/admin">Admin
+                panel</a>
+        </header>
+        <section class="hero">
+            <h1>Uyingizdagi ish uchun usta toping</h1>
+            <p>Xizmatni tanlang, profillarni solishtiring va ustaga bevosita qo‘ng‘iroq qiling.</p>
+            <form id="search"><input id="q" placeholder="Usta ismi yoki xizmat turi"
+                    oninput="setFilter('q',this.value)"><button class="btn">Qidirish</button></form>
+            <div class="stage">
+                <div class="ring" id="ring"></div>
+            </div>
+        </section>
+        <main>
+            <section id="ustalar">
+                <h2>Ustalar</h2>
+                <div class="filters"><select id="region" onchange="setFilter('region',this.value)">
+                        <option value="">Barcha viloyatlar</option>
+                        <option>Toshkent shahri</option>
+                        <option>Toshkent viloyati</option>
+                        <option>Andijon</option>
+                        <option>Buxoro</option>
+                        <option>Farg‘ona</option>
+                        <option>Jizzax</option>
+                        <option>Xorazm</option>
+                        <option>Namangan</option>
+                        <option>Navoiy</option>
+                        <option>Qashqadaryo</option>
+                        <option>Qoraqalpog‘iston</option>
+                        <option>Samarqand</option>
+                        <option>Sirdaryo</option>
+                        <option>Surxondaryo</option>
+                    </select>
+                    <input id="district" placeholder="Tuman" oninput="setFilter('district',this.value)"><button
+                        type="button" onclick="resetFilter()">Filtrni tozalash</button>
+                </div>
+                <div class="grid" id="list"></div>
+                <p id="empty" hidden>Usta topilmadi. Filtrlarni o‘zgartirib ko‘ring.</p>
+                <div class="row"><button id="prev" onclick="setFilter('page',filter.page-1)" hidden>Oldingi
+                        ustalar</button><button class="btn" id="next" onclick="setFilter('page',filter.page+1)"
+                        hidden>Keyingi ustalar</button></div>
+            </section>
+            <section class="top" id="top" hidden>
+                <h2>Top reyting</h2>
+                <div class="grid"></div>
+            </section>
+            <section id="qanday">
+                <h2>Usta qanday topiladi?</h2>
+                <ol>
+                    <li>Xizmat turini tanlang yoki qidiruvga yozing.</li>
+                    <li>Viloyatni tanlab, profillarni solishtiring.</li>
+                    <li>Ustaga telefon yoki Telegram orqali bog‘laning.</li>
+                </ol>
+            </section>
+            <section>
+                <h2>Xizmatlar haqida</h2>
+                <div class="tiles">
+                    <div>
+                        <h3>Elektrik</h3>
+                        <p>Rozetka va chiroq o‘rnatish, sim tortish, avtomat almashtirish, qisqa tutashuvni bartaraf
+                            etish.</p>
+                    </div>
+                    <div>
+                        <h3>Santexnik</h3>
+                        <p>Quvur va jo‘mrak ta’miri, unitaz va rakovina o‘rnatish, tiqilmani ochish, isitish tizimi.</p>
+                    </div>
+                    <div>
+                        <h3>Mebel ustasi</h3>
+                        <p>Buyurtma asosida oshxona mebeli, shkaf va javonlar yasash, eski mebelni ta’mirlash.</p>
+                    </div>
+                    <div>
+                        <h3>Mebel yig‘uvchi</h3>
+                        <p>Do‘kondan olingan mebelni yig‘ish, qismlarini almashtirish, devorga mahkamlash.</p>
+                    </div>
+                    <div>
+                        <h3>Konditsioner ustasi</h3>
+                        <p>O‘rnatish, tozalash, freon to‘ldirish va nosozlikni aniqlash.</p>
+                    </div>
+                    <div>
+                        <h3>Maishiy texnika ustasi</h3>
+                        <p>Kir yuvish mashinasi, muzlatgich, gaz plitasi va boshqa texnikani ta’mirlash.</p>
+                    </div>
+                    <div>
+                        <h3>Qurilish ustasi</h3>
+                        <p>G‘isht terish, suvoq, kafel yotqizish, tom va pol ishlari.</p>
+                    </div>
+                    <div>
+                        <h3>Bo‘yoqchi</h3>
+                        <p>Devor va shiftni tayyorlash, bo‘yash, gulqog‘oz yopishtirish.</p>
+                    </div>
+                    <div>
+                        <h3>Payvandchi</h3>
+                        <p>Darvoza, panjara, navbirlar va metall konstruksiyalarni payvandlash.</p>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <h2>Usta chaqirishdan oldin</h2>
+                <div class="tiles">
+                    <div>
+                        <h3>Ishni aniq tushuntiring</h3>
+                        <p>Nima buzilgani yoki nima kerakligini yozib oling, imkon bo‘lsa rasm yuboring.</p>
+                    </div>
+                    <div>
+                        <h3>Narxni oldindan kelishing</h3>
+                        <p>Xizmat haqi va material puli alohida hisoblanishini so‘rang.</p>
+                    </div>
+                    <div>
+                        <h3>Ishlarini ko‘ring</h3>
+                        <p>Profildagi rasmlar va tajribani solishtiring.</p>
+                    </div>
+                    <div>
+                        <h3>Qabul qilib oling</h3>
+                        <p>Pulni to‘liq berishdan oldin ishni tekshirib ko‘ring.</p>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <h2>Hududingizni tanlang</h2>
+                <div class="row"><button type="button"
+                        onclick="setFilter('region',this.textContent);document.getElementById('region').value=this.textContent;go('ustalar')">Toshkent
+                        shahri</button>
+                    <button type="button"
+                        onclick="setFilter('region',this.textContent);document.getElementById('region').value=this.textContent;go('ustalar')">Toshkent
+                        viloyati</button>
+                    <button type="button"
+                        onclick="setFilter('region',this.textContent);document.getElementById('region').value=this.textContent;go('ustalar')">Andijon</button>
+                    <button type="button"
+                        onclick="setFilter('region',this.textContent);document.getElementById('region').value=this.textContent;go('ustalar')">Buxoro</button>
+                    <button type="button"
+                        onclick="setFilter('region',this.textContent);document.getElementById('region').value=this.textContent;go('ustalar')">Farg‘ona</button>
+                    <button type="button"
+                        onclick="setFilter('region',this.textContent);document.getElementById('region').value=this.textContent;go('ustalar')">Jizzax</button>
+                    <button type="button"
+                        onclick="setFilter('region',this.textContent);document.getElementById('region').value=this.textContent;go('ustalar')">Xorazm</button>
+                    <button type="button"
+                        onclick="setFilter('region',this.textContent);document.getElementById('region').value=this.textContent;go('ustalar')">Namangan</button>
+                    <button type="button"
+                        onclick="setFilter('region',this.textContent);document.getElementById('region').value=this.textContent;go('ustalar')">Navoiy</button>
+                    <button type="button"
+                        onclick="setFilter('region',this.textContent);document.getElementById('region').value=this.textContent;go('ustalar')">Qashqadaryo</button>
+                    <button type="button"
+                        onclick="setFilter('region',this.textContent);document.getElementById('region').value=this.textContent;go('ustalar')">Qoraqalpog‘iston</button>
+                    <button type="button"
+                        onclick="setFilter('region',this.textContent);document.getElementById('region').value=this.textContent;go('ustalar')">Samarqand</button>
+                    <button type="button"
+                        onclick="setFilter('region',this.textContent);document.getElementById('region').value=this.textContent;go('ustalar')">Sirdaryo</button>
+                    <button type="button"
+                        onclick="setFilter('region',this.textContent);document.getElementById('region').value=this.textContent;go('ustalar')">Surxondaryo</button>
+                </div>
+            </section>
+            <section>
+                <h2>Ko‘p so‘raladigan savollar</h2>
+                <details>
+                    <summary>Saytdan foydalanish pullikmi?</summary>
+                    <p>Ustalarni qidirish va profillarni ko‘rish bepul.</p>
+                </details>
+                <details>
+                    <summary>Ustaga qanday buyurtma beraman?</summary>
+                    <p>Profilni oching va telefon yoki Telegram orqali bevosita bog‘laning.</p>
+                </details>
+                <details>
+                    <summary>Narxlarni kim belgilaydi?</summary>
+                    <p>Narxni usta bilan o‘zingiz kelishasiz.</p>
+                </details>
+                <details>
+                    <summary>Profilimni qanday qo‘shaman?</summary>
+                    <p>Aloqa bo‘limi orqali bizga yozing. Profilni administrator qo‘shadi.</p>
+                </details>
+                <details>
+                    <summary>Elektr yoki gaz bilan bog‘liq xavf bo‘lsa-chi?</summary>
+                    <p>Usta kutmang: binodan chiqing va 101 (yong‘in) yoki 104 (gaz) xizmatiga qo‘ng‘iroq qiling.</p>
+                </details>
+            </section>
+            <section class="cta">
+                <h2>Siz ustamisiz?</h2>
+                <p>Profilingizni saytga joylash uchun biz bilan bog‘laning.</p>
+                <a class="btn" href="https://t.me/developer_asadbek1" target="_blank">Bog‘lanish</a>
+            </section>
+            <section id="biz">
+                <h2>Biz haqimizda</h2>
+                <p>Chaqqon Usta O‘zbekistonda kerakli ustani tez va oson topishga yordam beradi.</p>
+            </section>
+            <section id="aloqa">
+                <h2>Aloqa</h2>
+                <a class="btn" href="https://t.me/developer_asadbek1" target="_blank">Telegram orqali yozish</a>
+                <a class="btn" href="tel:+998901234567">Telefon orqali qo‘ng‘iroq qilish</a>
+                <a class="btn" href="https://instagram.com/toirovasadbek777" target="_blank">Instagram</a>
+            </section>
+        </main>
+        <footer>© Chaqqon Usta</footer>
+    </div>
+
+    <!-- USTA PROFILI -->
+    <div class="page" id="page-profile" hidden>
+        <header><a class="logo" href="#/">Chaqqon <b>Usta</b></a></header>
+        <main id="profile"><img class="avatar" alt="" hidden>
+            <div class="avatar"></div>
+            <h1 data-f="full_name"></h1>
+            <p class="blue" data-f="category"></p>
+            <p class="rate" data-f="rating"></p>
+            <p><span data-f="region"></span>, <span data-f="district"></span></p>
+            <p>Ish tajribasi: <span data-f="experience"></span> yil</p>
+            <p data-f="about"></p>
+            <p><a class="btn" data-tel>Qo‘ng‘iroq qilish: <span data-f="phone"></span></a> <a class="btn dark"
+                    id="telegram">Telegramdan yozish</a></p>
+            <h2>Bajargan ishlari</h2>
+            <div class="grid" id="works"></div>
+        </main>
+    </div>
+
+    <!-- ADMIN KIRISH -->
+    <div class="page" id="page-login" hidden>
+        <main class="narrow"><a class="logo" href="#/">Chaqqon <b>Usta</b></a>
+            <h1>Admin kirish</h1>
+            <p>Birinchi kirishda yozgan login va parolingiz saqlanadi.</p>
+            <form class="stack" id="login"><input name="login" placeholder="Login" required><input name="password"
+                    type="password" placeholder="Parol" required><button class="btn">Kirish</button></form>
+        </main>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div class="page" id="page-admin" hidden>
+        <div class="admin">
+            <aside><a class="logo" href="#/">Chaqqon <b>Usta</b></a>
+                <button data-tab="dashboard" onclick="openTab('dashboard')">Dashboard</button>
+                <button data-tab="ustalar" onclick="openTab('ustalar')">Ustalar</button>
+                <button data-tab="kategoriyalar" onclick="openTab('kategoriyalar')">Kategoriyalar</button>
+                <button data-tab="sozlamalar" onclick="openTab('sozlamalar')">Sozlamalar</button>
+                <button onclick="run(download)">data.json yuklab olish</button><button
+                    onclick="logout()">Chiqish</button>
+            </aside>
+            <main>
+                <section class="tab" id="tab-dashboard">
+                    <h1>Dashboard</h1>
+                    <div class="grid">
+                        <div class="card">
+                            <p>Jami ustalar</p>
+                            <h2 data-f="total"></h2>
+                        </div>
+                        <div class="card">
+                            <p>Faol ustalar</p>
+                            <h2 data-f="active"></h2>
+                        </div>
+                        <div class="card">
+                            <p>Kategoriyalar</p>
+                            <h2 data-f="categories"></h2>
+                        </div>
+                    </div>
+                    <h2>Kategoriyalar bo‘yicha ustalar</h2>
+                    <div id="bars"></div>
+                    <h2>Yangi qo‘shilgan ustalar</h2>
+                    <div id="recent"></div>
+                </section>
+                <section class="tab" id="tab-ustalar">
+                    <h1>Ustalar</h1>
+                    <div id="master-list"><button class="btn" onclick="editMaster({})">Yangi usta
+                            qo‘shish</button><input class="find" id="find"
+                            placeholder="Ism yoki xizmat bo‘yicha qidirish" oninput="searchRows()">
+                        <div id="masters"></div>
+                    </div>
+                    <form class="stack" id="master" hidden>
+                        <label>Ism va familiya<input name="full_name" required></label><label>Telefon<input name="phone"
+                                type="tel" required></label><label>Xizmat turi<input name="category_name"
+                                list="services" required></label><datalist id="services"></datalist>
+                        <label>Viloyat<select name="region">
+                                <option>Toshkent shahri</option>
+                                <option>Toshkent viloyati</option>
+                                <option>Andijon</option>
+                                <option>Buxoro</option>
+                                <option>Farg‘ona</option>
+                                <option>Jizzax</option>
+                                <option>Xorazm</option>
+                                <option>Namangan</option>
+                                <option>Navoiy</option>
+                                <option>Qashqadaryo</option>
+                                <option>Qoraqalpog‘iston</option>
+                                <option>Samarqand</option>
+                                <option>Sirdaryo</option>
+                                <option>Surxondaryo</option>
+                            </select></label><label>Tuman<input name="district" required></label><label>Tajriba
+                            (yil)<input name="experience" type="number" min="0" max="70" required></label>
+                        <label>Reyting (0 dan 5 gacha)<input name="rating" type="number" min="0" max="5"
+                                step="0.1"></label><label>Telegram username<input name="telegram"></label>
+                        <label>Usta haqida<textarea name="about" rows="4"></textarea></label><label>Profil rasmi<input
+                                name="avatar" type="file" accept="image/*"></label><label>Ish rasmlari (10
+                            tagacha)<input name="works" type="file" accept="image/*" multiple></label>
+                        <div class="row" id="photos"></div>
+                        <div class="row"><button class="btn">Saqlash</button><button type="button"
+                                onclick="closeForm()">Bekor qilish</button></div>
+                    </form>
+                </section>
+                <section class="tab" id="tab-kategoriyalar">
+                    <h1>Kategoriyalar</h1>
+                    <form class="row" id="new-cat"><input name="name" placeholder="Yangi kategoriya" required><button
+                            class="btn">Qo‘shish</button></form>
+                    <div id="cats"></div>
+                </section>
+                <section class="tab" id="tab-sozlamalar">
+                    <h1>Sozlamalar</h1>
+                    <form class="stack" id="settings"><label>Login<input name="login" required></label><label>Joriy
+                            parol<input name="currentPassword" type="password" required></label><label>Yangi parol
+                            (ixtiyoriy)<input name="newPassword" type="password" minlength="8"></label><button
+                            class="btn">Saqlash</button></form>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- ANDOZALAR -->
+    <template id="t-card">
+        <article class="card"><img class="avatar" alt="" hidden>
+            <div class="avatar"></div>
+            <h3 data-f="full_name"></h3>
+            <p class="blue" data-f="category"></p>
+            <p class="rate" data-f="rating"></p>
+            <p><span data-f="region"></span>, <span data-f="district"></span></p>
+            <p>Tajriba: <span data-f="experience"></span> yil</p><a data-tel data-f="phone"></a>
+            <p class="clip" data-f="about"></p><a class="btn">Profilni ko‘rish</a>
+        </article>
+    </template>
+    <template id="t-row">
+        <div class="row item"><span><b data-f="name"></b>, <span data-f="category"></span></span><button
+                data-edit>Tahrirlash</button><button data-hide></button><button data-del>O‘chirish</button></div>
+    </template>
+    <template id="t-cat">
+        <form class="row item"><input name="name" required><button>Saqlash</button><button type="button"
+                data-del>O‘chirish</button></form>
+    </template>
+    <template id="t-bar">
+        <div class="bar"><span data-f="name"></span><i></i><b data-f="count"></b></div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
